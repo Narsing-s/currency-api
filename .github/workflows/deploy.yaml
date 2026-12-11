@@ -221,7 +221,8 @@ jobs:
       - name: Publish application to Anypoint Exchange
         run: |
           set -euo pipefail
-          mvn --batch-mode --no-transfer-progress -U clean deploy
+          # Supply the organization ID used by the POM's Exchange groupId and repository URL.
+          mvn --batch-mode --no-transfer-progress -U "-Danypoint.orgId=$ANYPOINT_ORG_ID" clean deploy
 
       - name: Deploy published Exchange asset to CloudHub 2.0
         env:
