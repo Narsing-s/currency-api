@@ -266,9 +266,9 @@ jobs:
           # The POM reads these exact Maven properties for Connected App authentication.
           # Pass secrets through environment variables so they are never printed in the command log.
           mvn --batch-mode --no-transfer-progress mule:deploy -DmuleDeploy \
-            "-DconnectedApp.clientId=$CONNECTED_APP_CLIENT_ID" \
-            "-DconnectedApp.clientSecret=$CONNECTED_APP_CLIENT_SECRET" \
-            "-DconnectedApp.grantType=client_credentials" \
+            "-DconnectedAppClientId=$CONNECTED_APP_CLIENT_ID" \
+            "-DconnectedAppClientSecret=$CONNECTED_APP_CLIENT_SECRET" \
+            "-DconnectedAppGrantType=client_credentials" \
             "-Denvironment=$ANYPOINT_ENVIRONMENT_NAME" \
             "-Danypoint.environment=$ANYPOINT_ENVIRONMENT_NAME" \
             "-Danypoint.target=$TARGET_REGION" \
