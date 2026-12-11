@@ -271,7 +271,7 @@ jobs:
             "-DconnectedAppGrantType=client_credentials" \
             "-Denvironment=$ANYPOINT_ENVIRONMENT_NAME" \
             "-Danypoint.environment=$ANYPOINT_ENVIRONMENT_NAME" \
-            "-Danypoint.target=$TARGET_REGION" \
+            "-Dtarget=$TARGET_REGION" \
             "-Danypoint.applicationName=$app_name" \
             "-Danypoint.vCores=$REPLICA_VCORES" \
             "-Danypoint.replicas=1"
