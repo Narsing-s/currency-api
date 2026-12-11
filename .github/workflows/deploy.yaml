@@ -111,6 +111,28 @@ jobs:
           fi
           echo "Currency API deployment credentials and selected single region are valid."
 
+      - name: Set Exchange groupId to the Anypoint organization UUID
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! "$ANYPOINT_ORG_ID" =~ ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$ ]]; then
+            echo "::error::ANYPOINT_ORG_ID must be the Anypoint organization UUID."
+            exit 1
+          fi
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          pom = Path("pom.xml")
+          content = pom.read_text(encoding="utf-8")
+          placeholder = "00000000-0000-0000-0000-000000000000"
+          expected = f"<groupId>{placeholder}</groupId>"
+          if content.count(expected) != 1:
+              raise SystemExit("Expected exactly one Exchange groupId placeholder in pom.xml.")
+          content = content.replace(expected, f"<groupId>{os.environ['ANYPOINT_ORG_ID']}</groupId>", 1)
+          pom.write_text(content, encoding="utf-8")
+          PY
+          echo "Exchange groupId configured from the validated Anypoint organization UUID."
+
       - name: Authenticate and resolve selected environment
         id: environment
         shell: bash
