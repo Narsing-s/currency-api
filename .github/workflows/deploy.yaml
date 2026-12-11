@@ -243,6 +243,11 @@ jobs:
       - name: Publish application to Anypoint Exchange
         run: |
           set -euo pipefail
+          # GitHub Actions may restore Maven's cache, including stale negative
+          # resolution markers. Remove only those markers so Maven retries the
+          # configured repositories; keep the downloaded dependency cache intact.
+          find "$HOME/.m2/repository" -type f -name '*.lastUpdated' -delete 2>/dev/null || true
+          echo "Publishing currency-api version 1.0.1 to Anypoint Exchange."
           # Supply the organization ID used by the POM's Exchange groupId and repository URL.
           mvn --batch-mode --no-transfer-progress -U "-Danypoint.orgId=$ANYPOINT_ORG_ID" clean deploy
 
