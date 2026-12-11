@@ -44,9 +44,9 @@
 	                    <muleVersion>4.9.0:4e</muleVersion>
 	                    <replicas>1</replicas>
 	                    <vCores>0.1</vCores>
-	                    <connectedAppClientId>${connectedApp.clientId}</connectedAppClientId>
-	                    <connectedAppClientSecret>${connectedApp.clientSecret}</connectedAppClientSecret>
-	                    <connectedAppGrantType>client_credentials</connectedAppGrantType>
+	                    <connectedAppClientId>${connectedAppClientId}</connectedAppClientId>
+	                    <connectedAppClientSecret>${connectedAppClientSecret}</connectedAppClientSecret>
+	                    <connectedAppGrantType>${connectedAppGrantType}</connectedAppGrantType>
 	                </cloudhub2Deployment>
 	            </configuration>
 	        </plugin>
