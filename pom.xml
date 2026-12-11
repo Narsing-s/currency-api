@@ -39,7 +39,7 @@
 	                    <uri>https://anypoint.mulesoft.com</uri>
 	                    <provider>MC</provider>
 	                    <environment>${environment}</environment>
-	                    <target>Shared Space</target>
+	                    <target>${target}</target>
 	                    <applicationName>${app.name}</applicationName>
 	                    <muleVersion>4.9.0:4e</muleVersion>
 	                    <replicas>1</replicas>
