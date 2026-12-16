@@ -4,7 +4,7 @@
 
 	<groupId>${anypoint.orgId}</groupId>
 	<artifactId>currency-api</artifactId>
-	<version>1.0.3</version>
+	<version>1.0.4</version>
 	<packaging>mule-application</packaging>
 
 	<name>currency-api</name>
@@ -88,6 +88,12 @@
 			<id>mulesoft-releases</id>
 			<name>MuleSoft Releases Repository</name>
 			<url>https://repository.mulesoft.org/releases/</url>
+			<layout>default</layout>
+		</repository>
+		<repository>
+			<id>codehaus-mule-repo</id>
+			<name>MuleSoft Public Repository</name>
+			<url>https://repository-master.mulesoft.org/nexus/content/repositories/public/</url>
 			<layout>default</layout>
 		</repository>
 	</repositories>
