@@ -25,13 +25,15 @@ Start the Mule application and make sure the listener is available at:
 http://localhost:8081
 ```
 
-Then open the project UI. No endpoint needs to be entered by the user. The UI builds requests automatically:
+For a local end-to-end UI test, run the Vercel development server with the Mule URL supplied to the server-side proxy:
 
-```text
-http://localhost:8081/api/currencies/{currency}
+```bash
+MULE_API_BASE_URL=http://localhost:8081 npx vercel dev
 ```
 
-Example:
+Open the local Vercel URL printed by the CLI. The browser calls the same-origin proxy, which forwards to MuleSoft. No endpoint needs to be entered by the user.
+
+The backend resource is:
 
 ```text
 GET http://localhost:8081/api/currencies/USD
