@@ -4,7 +4,7 @@
 
 	<groupId>${anypoint.orgId}</groupId>
 	<artifactId>currency-api</artifactId>
-	<version>1.0.4</version>
+	<version>1.0.5</version>
 	<packaging>mule-application</packaging>
 
 	<name>currency-api</name>
