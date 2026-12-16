@@ -2,7 +2,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
-	<groupId>00000000-0000-0000-0000-000000000000</groupId>
+	<groupId>${anypoint.orgId}</groupId>
 	<artifactId>currency-api</artifactId>
 	<version>1.0.2</version>
 	<packaging>mule-application</packaging>
@@ -15,6 +15,8 @@
 	    <app.runtime>4.9.0</app.runtime>
 	    <mule.maven.plugin.version>4.3.0</mule.maven.plugin.version>
 	    <app.name>currency-api</app.name>
+	    <!-- Local package fallback only; deployment overrides this with the validated org UUID. -->
+	    <anypoint.orgId>00000000-0000-0000-0000-000000000000</anypoint.orgId>
 	    <environment>Sandbox</environment>
 	</properties>
 
@@ -39,6 +41,7 @@
 	                    <uri>https://anypoint.mulesoft.com</uri>
 	                    <provider>MC</provider>
 	                    <environment>${environment}</environment>
+	                    <businessGroupId>${anypoint.orgId}</businessGroupId>
 	                    <target>${target}</target>
 	                    <applicationName>${app.name}</applicationName>
 	                    <muleVersion>4.9.0:4e</muleVersion>
