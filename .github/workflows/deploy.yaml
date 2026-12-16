@@ -315,6 +315,9 @@ jobs:
           echo "Exchange Maven credentials configured without printing secrets."
 
       - name: Publish application to Anypoint Exchange
+        env:
+          # Use the UUID validated and whitespace-normalized by the environment step.
+          ANYPOINT_ORG_ID: ${{ steps.environment.outputs.org_id }}
         run: |
           set -euo pipefail
           mvn --batch-mode --no-transfer-progress -U clean deploy "-Danypoint.orgId=$ANYPOINT_ORG_ID"
