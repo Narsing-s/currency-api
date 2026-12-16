@@ -44,7 +44,7 @@
 	                    <businessGroupId>${anypoint.orgId}</businessGroupId>
 	                    <target>${target}</target>
 	                    <applicationName>${app.name}</applicationName>
-	                    <muleVersion>4.9.0:4e</muleVersion>
+	                    <muleVersion>4.9.24:16</muleVersion>
 	                    <replicas>1</replicas>
 	                    <vCores>0.1</vCores>
 	                    <connectedAppClientId>${connectedAppClientId}</connectedAppClientId>
