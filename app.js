@@ -1,7 +1,7 @@
-// Endpoint is taken from the MuleSoft listener configuration in
-// src/main/mule/currency-api.xml: host 0.0.0.0, port 8081, path /api/*.
-// Keep the backend URL in code so end users do not have to configure it.
-const API_BASE_URL = 'http://localhost:8081';
+// Production uses the same-origin Vercel serverless proxy (/api/currencies/*).
+// For direct local testing, set window.CURRENCY_API_BASE_URL before this script.
+// The MuleSoft origin is kept server-side in Vercel's MULE_API_BASE_URL variable.
+const API_BASE_URL = String(window.CURRENCY_API_BASE_URL || '').trim().replace(/\/$/, '');
 
 const currencyCodes = `INR AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BRL BSD BTN BWP BYN BZD CAD CDF CHF CLF CLP CNH CNY COP CRC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP FOK GBP GEL GGP GHS GIP GMD GNF GTQ GYD HKD HNL HRK HTG HUF IDR ILS IMP IQD IRR ISK JEP JMD JOD JPY KES KGS KHR KID KMF KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT MOP MRU MUR MVR MWK MXN MYR MZN NAD NGN NIO NOK NPR NZD OMR PAB PEN PGK PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLE SLL SOS SRD SSP STN SYP SZL THB TJS TMT TND TOP TRY TTD TVD TWD TZS UAH UGX USD UYU UZS VES VND VUV WST XAF XCD XCG XDR XOF XPF YER ZAR ZMW ZWG ZWL`.split(' ');
 
