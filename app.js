@@ -17,6 +17,14 @@ $('testApi').onclick=async()=>{setStatus('Testing…');showMessage('Testing Curr
 $('swap').onclick=()=>{[from.value,to.value]=[to.value,from.value]};
 $('convert').onclick=async()=>{const amount=Number($('amount').value);const source=from.value,target=to.value;if(!amount||amount<=0){setStatus('Enter an amount','error');showMessage('Invalid amount','Enter an amount greater than 0.','!');return}if(source===target){showResult(amount,source,target,1,{conversion_rate:1});setStatus('Converted','ok');return}setStatus('Fetching rate…');showMessage('Calling Currency API',`Fetching the latest ${source} rates from the MuleSoft API…`,'…');try{const response=await fetch(endpointFor(source),{headers:{Accept:'application/json'}});const text=await response.text();if(!response.ok)throw new Error(`API returned HTTP ${response.status}`);let data;try{data=JSON.parse(text)}catch{throw new Error('API returned invalid JSON')}const rate=findRate(data,target);if(rate==null)throw new Error(`No ${target} rate found in the API response`);showResult(amount,source,target,rate,data);setStatus('Live response','ok')}catch(error){setStatus('Request failed','error');showMessage('Could not complete conversion',`${error.message}. Check the Vercel MULE_API_BASE_URL setting and confirm the MuleSoft app is running.`,'!')}};
 function findRate(data,target){const candidates=[data.rates?.[target],data.conversion_rates?.[target],data.exchange_rates?.[target],data[target],data.quotes?.[target],data.quotes?.[`${data.base_code||data.base||''}${target}`]];for(const x of candidates){if(typeof x==='number')return x;if(typeof x==='string'&&!Number.isNaN(Number(x)))return Number(x)}return null}
-function showResult(amount,source,target,rate,data){const value=amount*rate;result.className='result success';result.innerHTML=`<span class="result-icon">✓</span><div><strong>${format(amount)} ${source} = ${format(value)} ${target}</strong><small>1 ${source} = ${format(rate)} ${target}${data.time_last_update_utc?` • Updated ${escapeHtml(data.time_last_update_utc)}`:''}</small></div>`}
-function format(n){return new Intl.NumberFormat(undefined,{maximumFractionDigits:6}).format(n)}function escapeHtml(v){return String(v).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+function showResult(amount,source,target,rate,data){
+  // MuleSoft returns the exchange rate for one unit of the source currency.
+  // Multiply that unit rate by the full amount entered by the user.
+  const totalAmount=amount*rate;
+  if(!Number.isFinite(totalAmount))throw new Error('The converted amount is outside the supported numeric range');
+  result.className='result success';
+  result.innerHTML=`<span class="result-icon">✓</span><div><strong>${format(totalAmount)} ${target}</strong><small>Converted from ${format(amount)} ${source} • 1 ${source} = ${format(rate)} ${target} • Calculation: ${format(amount)} × ${format(rate)}${data.time_last_update_utc?` • Updated ${escapeHtml(data.time_last_update_utc)}`:''}</small></div>`;
+}
+function format(n){return new Intl.NumberFormat(undefined,{maximumFractionDigits:10,useGrouping:true}).format(n)}
+function escapeHtml(v){return String(v).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
 $('amount').addEventListener('keydown',e=>{if(e.key==='Enter')$('convert').click()});
