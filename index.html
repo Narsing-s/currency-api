@@ -3,48 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b1020" />
-  <meta name="description" content="Currency API Explorer and live currency converter." />
-  <title>Currency API — Explorer</title>
+  <meta name="theme-color" content="#101b36" />
+  <meta name="description" content="A beautifully simple currency converter powered by the MuleSoft Currency API." />
+  <title>CurrencyX — Global money, made simple</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261216-1" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=20261216-2" />
 </head>
 <body>
-  <div class="orb orb-one"></div><div class="orb orb-two"></div>
-  <header class="nav shell">
-    <a class="brand" href="#top"><span class="brand-mark">¤</span><span>Currency API</span></a>
-    <nav><a href="#converter">Converter</a><a href="#api">API</a><a href="#about">About</a></nav>
-    <a class="github" href="https://github.com/Narsing-s/currency-api" target="_blank" rel="noreferrer">GitHub ↗</a>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar shell" id="top">
+    <a class="brand" href="#top" aria-label="CurrencyX home"><span class="brand-symbol">↗</span><span>currency<span class="brand-x">x</span></span></a>
+    <nav aria-label="Main navigation"><a href="#converter">Converter</a><a href="#api">How it works</a><a href="#about">Architecture</a></nav>
+    <a class="top-link" href="https://github.com/Narsing-s/currency-api" target="_blank" rel="noreferrer">View source <span>↗</span></a>
   </header>
-  <main id="top" class="shell">
+  <main class="shell">
     <section class="hero">
-      <div class="eyebrow"><span class="pulse"></span> Currency API Explorer</div>
-      <h1>Convert currencies.<br><span>Understand the rate.</span></h1>
-      <p class="hero-copy">Explore every currency exposed by the RAML example, convert amounts, and inspect the live MuleSoft API response.</p>
-      <div class="hero-actions"><a class="primary" href="#converter">Start converting <span>↓</span></a><a class="secondary" href="#api">View API details</a></div>
-      <div class="stats"><div><strong>REST</strong><small>API style</small></div><div><strong id="currencyCount">0+</strong><small>currencies</small></div><div><strong>Mule 4</strong><small>backend</small></div></div>
-    </section>
-    <section id="converter" class="converter-card">
-      <div class="card-head"><div><div class="section-kicker">LIVE CONVERTER</div><h2>Currency conversion</h2></div><div id="status" class="status idle">Ready</div></div>
-      <div class="converter-grid">
-        <label class="field"><span>Amount</span><input id="amount" type="number" min="0.01" step="0.01" value="1" inputmode="decimal" /></label>
-        <label class="field"><span>From</span><select id="from" aria-label="From currency"></select></label>
-        <button id="swap" class="swap" aria-label="Swap currencies" type="button">⇄</button>
-        <label class="field"><span>To</span><select id="to" aria-label="To currency"></select></label>
-        <button id="convert" class="convert" type="button">Convert <span>→</span></button>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR MONEY, WITHOUT BORDERS</div>
+        <h1>One world.<br><em>Every currency.</em></h1>
+        <p>Move between currencies with clarity. Get the full converted amount from a live MuleSoft-powered exchange rate — no guesswork, no clutter.</p>
+        <a class="hero-cta" href="#converter">Convert money <span>↓</span></a>
+        <div class="hero-foot"><span>POWERED BY MULESOFT</span><span class="foot-line"></span><span>BUILT FOR EVERYWHERE</span></div>
       </div>
-      <div id="result" class="result empty"><span class="result-icon">↗</span><div><strong>Ready to convert</strong><small>The Vercel API proxy connects to MuleSoft automatically. No endpoint input is required.</small></div></div>
-      <div class="endpoint-status"><div><span class="section-kicker">BACKEND</span><strong>MuleSoft API endpoint configured automatically</strong><small>UI target: <code>/api/currencies/{currency}</code> • Vercel securely forwards requests to the configured MuleSoft API • Users do not enter or save an endpoint.</small></div><button id="testApi" type="button">Test connection</button></div>
+      <div class="hero-art" aria-label="Decorative global currency illustration">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="orbit-core"><span>¤</span></div>
+        <div class="float-chip chip-us"><b>$</b><span>USD</span></div>
+        <div class="float-chip chip-eu"><b>€</b><span>EUR</span></div>
+        <div class="float-chip chip-in"><b>₹</b><span>INR</span></div>
+        <div class="float-chip chip-jp"><b>¥</b><span>JPY</span></div>
+        <div class="art-caption">GLOBAL EXCHANGE<br><strong>ONE CONNECTION</strong></div>
+      </div>
     </section>
-    <section id="api" class="api-section">
-      <div class="section-title"><div><div class="section-kicker">DEVELOPER EXPERIENCE</div><h2>Your complete currency catalogue</h2></div><p>The selector contains all currency codes present in the repository's RAML example response, rather than a small hand-picked list.</p></div>
-      <div class="api-grid"><article><span class="number">01</span><h3>All currencies</h3><p>All codes from the API example are available in both From and To selectors.</p><code>INR • USD • EUR • ...</code></article><article><span class="number">02</span><h3>Get rates</h3><p>Requests the latest rates for the selected source currency through the MuleSoft API.</p><code>GET /api/currencies/{currency}</code></article><article><span class="number">03</span><h3>Clear errors</h3><p>Connection, HTTP, JSON, CORS, and missing-rate failures are shown directly in the converter.</p><code>HTTP + CORS</code></article></div>
+    <section class="converter-wrap" id="converter">
+      <div class="converter-top"><div><div class="section-label">THE CONVERTER</div><h2>Make your move.</h2></div><div id="status" class="status idle"><span></span> Ready</div></div>
+      <div class="converter-grid">
+        <label class="field amount-field"><span>YOU SEND</span><div class="input-shell"><input id="amount" type="number" min="0.01" step="0.01" value="1" inputmode="decimal" /><small>AMOUNT</small></div></label>
+        <label class="field"><span>FROM</span><select id="from" aria-label="From currency"></select></label>
+        <button id="swap" class="swap" type="button" aria-label="Swap currencies"><span>⇄</span></button>
+        <label class="field"><span>TO</span><select id="to" aria-label="To currency"></select></label>
+        <button id="convert" class="convert" type="button">Convert <span>↗</span></button>
+      </div>
+      <div id="result" class="result empty"><span class="result-icon">↗</span><div><strong>Your conversion starts here</strong><small>Choose your currencies and enter an amount. The complete converted value will appear here.</small></div></div>
+      <div class="converter-bottom"><div class="secure-note"><span>✓</span> Rates fetched securely through your MuleSoft API</div><button id="testApi" class="test-link" type="button">Test API connection <span>→</span></button></div>
     </section>
-    <section id="about" class="about"><div><div class="section-kicker">ARCHITECTURE</div><h2>Built around a MuleSoft API</h2><p>The repository contains the RAML definition, APIKit-generated routing, and a Mule flow that forwards the currency request to the exchange-rate service.</p></div><div class="flow"><span>Browser UI</span><b>→</b><span>Vercel</span><b>→</b><span>Mule API</span><b>→</b><span>Exchange provider</span></div></section>
+    <section class="value-strip"><div><strong id="currencyCount">0+</strong><span>CURRENCY CODES</span></div><div><strong>1 API</strong><span>ONE SIMPLE INTEGRATION</span></div><div><strong>Live</strong><span>RATE LOOKUP</span></div><div><strong>Any amount</strong><span>FULL VALUE CALCULATION</span></div></section>
+    <section id="api" class="feature-section">
+      <div class="section-heading"><div><div class="section-label">SIMPLE BY DESIGN</div><h2>From rate to result.</h2></div><p>A focused experience on top of a real integration. The UI requests the selected base currency, then calculates the total for the amount you entered.</p></div>
+      <div class="feature-grid"><article><span class="feature-no">01 / SELECT</span><div class="feature-icon">◎</div><h3>Choose any currency</h3><p>Browse the full currency-code catalogue represented in the project's API example.</p></article><article><span class="feature-no">02 / FETCH</span><div class="feature-icon">⌁</div><h3>Get the live rate</h3><p>The browser calls the same-origin Vercel proxy, which forwards the request to MuleSoft.</p></article><article><span class="feature-no">03 / CALCULATE</span><div class="feature-icon">↗</div><h3>See your full amount</h3><p>The one-unit exchange rate is multiplied by your entered amount to show the complete result.</p></article></div>
+    </section>
+    <section id="about" class="architecture"><div><div class="section-label">UNDER THE HOOD</div><h2>Designed for a connected world.</h2><p>Your browser never needs to know the private backend configuration. Vercel securely proxies the request to your MuleSoft application, keeping the integration clean and the experience simple.</p></div><div class="flow"><div><small>01</small><b>CurrencyX</b><span>Web interface</span></div><i>→</i><div><small>02</small><b>Vercel</b><span>Secure proxy</span></div><i>→</i><div><small>03</small><b>MuleSoft</b><span>Currency API</span></div></div></section>
   </main>
-  <footer class="shell footer"><span>Currency API</span><span>Open source • MuleSoft • Vercel</span></footer>
+  <footer class="footer shell"><a class="brand" href="#top"><span class="brand-symbol">↗</span><span>currency<span class="brand-x">x</span></span></a><span>Global money, made simple.</span><a href="https://github.com/Narsing-s/currency-api" target="_blank" rel="noreferrer">Open source ↗</a></footer>
   <script src="./app.js?v=20261216-2"></script>
 </body>
 </html>
