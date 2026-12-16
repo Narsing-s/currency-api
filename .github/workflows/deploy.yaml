@@ -228,12 +228,19 @@ jobs:
             exit 1
           fi
 
+          # Normalize a copied GitHub secret before constructing the URL. A trailing
+          # newline or whitespace in a secret otherwise makes curl reject the URL (HTTP 000).
+          org_id="$(printf '%s' "${ANYPOINT_ORG_ID:-}" | tr -d '[:space:]')"
+          if [[ ! "$org_id" =~ ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$ ]]; then
+            echo "::error::ANYPOINT_ORG_ID must be a UUID for the Anypoint master organization or target business group. Check the GitHub Actions secret; whitespace is trimmed but invalid characters are rejected."
+            exit 1
+          fi
           # List environments for the configured organization and resolve the ID against
           # the authoritative list. This also makes a wrong Org ID / Environment ID visible.
           env_response_file="$(mktemp)"
           env_status="$(curl --silent --show-error --output "$env_response_file" --write-out '%{http_code}' \
             --header "Authorization: Bearer $access_token" \
-            "https://anypoint.mulesoft.com/accounts/api/organizations/$ANYPOINT_ORG_ID/environments" || true)"
+            "https://anypoint.mulesoft.com/accounts/api/organizations/$org_id/environments" || true)"
           if [[ "$env_status" != "200" ]]; then
             api_error="$(jq -r '.message // .error_description // .error // "No error details returned"' "$env_response_file" 2>/dev/null || true)"
             echo "::error::Could not list environments for ANYPOINT_ORG_ID (HTTP ${env_status:-unknown}). Verify the master-organization/business-group ID and Connected App environment-read permission. API detail: ${api_error:0:300}"
@@ -270,6 +277,7 @@ jobs:
             exit 1
           fi
           echo "name=$env_name" >> "$GITHUB_OUTPUT"
+          echo "org_id=$org_id" >> "$GITHUB_OUTPUT"
           echo "is_production=$is_production" >> "$GITHUB_OUTPUT"
           echo "Verified selected Anypoint environment: $env_name (production=$is_production)"
 
@@ -278,6 +286,7 @@ jobs:
         env:
           EXCHANGE_CLIENT_ID: ${{ secrets.ANYPOINT_CLIENT_ID }}
           EXCHANGE_CLIENT_SECRET: ${{ secrets.ANYPOINT_CLIENT_SECRET }}
+          ANYPOINT_ORG_ID: ${{ steps.environment.outputs.org_id }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -308,7 +317,7 @@ jobs:
       - name: Publish application to Anypoint Exchange
         run: |
           set -euo pipefail
-          mvn --batch-mode --no-transfer-progress -U clean deploy
+          mvn --batch-mode --no-transfer-progress -U clean deploy "-Danypoint.orgId=$ANYPOINT_ORG_ID"
 
       - name: Deploy published Exchange asset to selected CloudHub 2.0 regions
         env:
@@ -318,6 +327,9 @@ jobs:
           REGION_COUNT: ${{ inputs.region_count }}
           REPLICA_VCORES: ${{ inputs.vcores }}
           ANYPOINT_ENVIRONMENT_NAME: ${{ steps.environment.outputs.name }}
+          ANYPOINT_ORG_ID: ${{ steps.environment.outputs.org_id }}
+          EXCHANGE_CLIENT_ID: ${{ secrets.ANYPOINT_CLIENT_ID }}
+          EXCHANGE_CLIENT_SECRET: ${{ secrets.ANYPOINT_CLIENT_SECRET }}
         shell: bash
         run: |
           set -euo pipefail
@@ -331,19 +343,23 @@ jobs:
           for raw_target in "${selected_targets[@]}"; do
             target="$(echo "$raw_target" | xargs)"
             if [[ "$target" == "Cloudhub-US-East-2" ]]; then
-              app_name="intrest-calculator-api"
+              app_name="currency-api"
             else
               region_suffix="${target#Cloudhub-}"
               region_suffix="$(echo "$region_suffix" | tr '[:upper:]' '[:lower:]')"
-              app_name="intrest-calculator-api-$region_suffix"
+              app_name="currency-api-$region_suffix"
             fi
             echo "Deploying $app_name to $target in $ANYPOINT_ENVIRONMENT_NAME with one replica..."
             mvn --batch-mode --no-transfer-progress mule:deploy -DmuleDeploy \
-              "-Danypoint.environment=$ANYPOINT_ENVIRONMENT_NAME" \
-              "-Danypoint.target=$target" \
-              "-Danypoint.applicationName=$app_name" \
-              "-Danypoint.vCores=$REPLICA_VCORES" \
-              "-Danypoint.replicas=1"
+              "-Danypoint.orgId=$ANYPOINT_ORG_ID" \
+              "-Denvironment=$ANYPOINT_ENVIRONMENT_NAME" \
+              "-Dtarget=$target" \
+              "-Dapp.name=$app_name" \
+              "-DvCores=$REPLICA_VCORES" \
+              "-Dreplicas=1" \
+              "-DconnectedAppClientId=$EXCHANGE_CLIENT_ID" \
+              "-DconnectedAppClientSecret=$EXCHANGE_CLIENT_SECRET" \
+              "-DconnectedAppGrantType=client_credentials"
           done
 
       - name: Deployment summary
@@ -357,7 +373,7 @@ jobs:
           echo "Selected region count: ${{ inputs.region_count }}"
           echo "Selected targets: ${{ inputs.region_1 }}, ${{ inputs.region_2 }}, ${{ inputs.region_3 }}"
           echo "Each region has one replica; application names are suffixed by region."
-          echo "Interest Calculator API deployment completed for the selected CloudHub 2.0 targets."
+          echo "Currency API deployment completed for the selected CloudHub 2.0 targets."
           echo "AWS and UltraMsg credentials are optional; missing values use NOT_CONFIGURED placeholders and do not block deployment."
           echo "Before enabling scheduler.enabled, configure all required Snowflake fields (including SNOWFLAKE_USERNAME), SMTP_PASSWORD, and credentials for every notification channel that will be used."
           echo "Verify application state and logs in Anypoint Runtime Manager."
